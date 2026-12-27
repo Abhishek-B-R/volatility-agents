@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "processes": [
+    {
+      "id": "claude-code", "name": "Claude Code", "role": "agent",
+      "any": [
+        {"field": "name", "pattern": "^claude$", "strength": "medium"},
+        {"field": "path", "pattern": "/@anthropic-ai/claude-code|/claude/versions/", "strength": "strong"}
+      ]
+    },
+    {
+      "id": "codex-cli", "name": "Codex CLI", "role": "agent",
+      "any": [
+        {"field": "name", "pattern": "^codex(\\.js)?$", "strength": "medium"},
+        {"field": "path", "pattern": "/@openai/codex", "strength": "strong"}
+      ]
+    },
+    {
+      "id": "gemini-cli", "name": "Gemini CLI", "role": "agent",
+      "any": [
+        {"field": "name", "pattern": "^gemini(\\.js)?$", "strength": "medium"},
+        {"field": "path", "pattern": "/@google/gemini-cli/", "strength": "strong"}
+      ]
+    },
+    {
+      "id": "qwen-code", "name": "Qwen Code", "role": "agent",
+      "any": [
+        {"field": "name", "pattern": "^qwen$", "strength": "medium"},
+        {"field": "path", "pattern": "/@qwen-code/qwen-code/", "strength": "strong"}
+      ]
+    },
+    {
+      "id": "copilot-cli", "name": "GitHub Copilot CLI", "role": "agent",
+      "any": [
+        {"field": "name", "pattern": "^copilot$", "strength": "medium"},
+        {"field": "path", "pattern": "/@github/copilot", "strength": "strong"}
+      ]
+    },
+    {
+      "id": "opencode", "name": "opencode", "role": "agent",
+      "any": [
+        {"field": "name", "pattern": "^opencode$", "strength": "strong"},
+        {"field": "path", "pattern": "/opencode-(ai|linux)", "strength": "strong"}
+      ]
+    },
+    {
+      "id": "amp", "name": "Amp", "role": "agent",
+      "any": [{"field": "path", "pattern": "/@(sourcegraph/amp|ampcode)/", "strength": "strong"}]
+    },
+    {
+      "id": "crush", "name": "Crush", "role": "agent",
+      "any": [{"field": "path", "pattern": "/@charmland/crush/", "strength": "strong"}]
+    },
+    {
+      "id": "cline-cli", "name": "Cline CLI", "role": "agent",
+      "any": [{"field": "name", "pattern": "^cline$", "strength": "strong"}]
+    },
+    {
+      "id": "continue-cli", "name": "Continue CLI", "role": "agent",
+      "any": [{"field": "path", "pattern": "/@continuedev/cli/", "strength": "strong"}]
+    },
+    {
+      "id": "aider", "name": "aider", "role": "agent",
+      "any": [{"field": "name", "pattern": "^aider$", "strength": "strong"}]
+    },
+    {
+      "id": "goose", "name": "goose", "role": "agent",
+      "any": [
+        {"field": "command", "pattern": "^goose (session|run|web|acp|mcp)\\b", "strength": "strong"}
+      ]
+    },
+    {
+      "id": "open-interpreter", "name": "Open Interpreter", "role": "agent",
+      "any": [{"field": "name", "pattern": "^interpreter(-classic)?$", "strength": "medium"}]
+    },
+    {
+      "id": "ollama", "name": "Ollama", "role": "model_server",
+      "any": [{"field": "command", "pattern": "^ollama (serve|runner)\\b", "strength": "strong"}]
+    },
+    {
+      "id": "llama-cpp", "name": "llama.cpp server", "role": "model_server",
+      "any": [
+        {"field": "name", "pattern": "^llama-server$", "strength": "strong"},
+        {"field": "command", "pattern": "^llama_cpp\\.server\\b", "strength": "strong"}
+      ]
+    },
+    {
+      "id": "vllm", "name": "vLLM", "role": "model_server",
+      "any": [
+        {"field": "command", "pattern": "^vllm serve\\b", "strength": "strong"},
+        {"field": "name", "pattern": "^vllm\\.entrypoints\\.", "strength": "strong"}
+      ]
+    },
+    {
+      "id": "sglang", "name": "SGLang", "role": "model_server",
+      "any": [{"field": "name", "pattern": "^sglang\\.launch_server$", "strength": "strong"}]
+    },
+    {
+      "id": "mcp-server", "name": "MCP tool server", "role": "tool_server",
+      "any": [
+        {"field": "name", "pattern": "^mcp-server(-[a-z0-9-]+)?$|^mcp_server(_[a-z0-9_]+)?$", "strength": "strong"},
+        {"field": "path", "pattern": "/@modelcontextprotocol/server-|/@playwright/mcp/", "strength": "strong"},
+        {"field": "name", "pattern": "^@modelcontextprotocol/server-|^@playwright/mcp|^(playwright-mcp|mcp-proxy|mcp-remote)$", "strength": "strong"}
+      ]
+    },
+    {
+      "id": "claude-code-child", "name": "Claude Code", "role": "agent_child",
+      "any": [{"field": "environment", "pattern": "^CLAUDECODE=1$", "strength": "strong"}]
+    },
+    {
+      "id": "codex-child", "name": "Codex CLI", "role": "agent_child",
+      "any": [{"field": "environment", "pattern": "^CODEX_CI=1$", "strength": "strong"}]
+    },
+    {
+      "id": "gemini-child", "name": "Gemini CLI", "role": "agent_child",
+      "any": [{"field": "environment", "pattern": "^GEMINI_CLI=1$", "strength": "strong"}]
+    },
+    {
+      "id": "qwen-child", "name": "Qwen Code", "role": "agent_child",
+      "any": [{"field": "environment", "pattern": "^QWEN_CODE=1$", "strength": "strong"}]
+    },
+    {
+      "id": "opencode-child", "name": "opencode", "role": "agent_child",
+      "any": [{"field": "environment", "pattern": "^OPENCODE=1$", "strength": "strong"}]
+    }
+  ],
+  "credentials": [
+    {"id": "anthropic-key", "name": "Anthropic API key", "pattern": "sk-ant-[A-Za-z0-9_-]{20,200}"},
+    {"id": "openai-key", "name": "OpenAI style API key", "pattern": "sk-(?!ant-)(?=[A-Za-z_-]{0,40}[0-9])[A-Za-z0-9_-]{20,200}"},
+    {"id": "github-token", "name": "GitHub token", "pattern": "(?:gh[pousr]_[A-Za-z0-9]{36,251}|github_pat_[A-Za-z0-9_]{22,244})"},
+    {"id": "gitlab-token", "name": "GitLab token", "pattern": "glpat-[A-Za-z0-9_-]{20,64}"},
+    {"id": "aws-access-key", "name": "AWS access key ID", "pattern": "(?:AKIA|ASIA)[A-Z2-7]{16}"},
+    {"id": "google-key", "name": "Google API key", "pattern": "AIza[A-Za-z0-9_-]{35}"},
+    {"id": "slack-token", "name": "Slack token", "pattern": "xox[abeoprs]-[A-Za-z0-9-]{10,250}"},
+    {"id": "huggingface-token", "name": "Hugging Face token", "pattern": "hf_[A-Za-z0-9]{30,60}"},
+    {"id": "stripe-key", "name": "Stripe secret key", "pattern": "[sr]k_live_[A-Za-z0-9]{20,200}"},
+    {"id": "npm-token", "name": "npm token", "pattern": "npm_[A-Za-z0-9]{36}"},
+    {"id": "jwt", "name": "JSON Web Token", "pattern": "eyJ(?:(?<![A-Za-z0-9_-]eyJ)|(?<=\\\\[nrtbf]eyJ)|(?<=\\\\u[0-9a-fA-F]{4}eyJ)|(?<=%[0-9a-fA-F]{2}eyJ)|(?<=[0-9;]meyJ))[A-Za-z0-9_-]{10,2000}\\.eyJ[A-Za-z0-9_-]{10,4000}\\.[A-Za-z0-9_-]{20,1000}"},
+    {"id": "private-key", "name": "Private key", "pattern": "-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----[A-Za-z0-9+/=\\s\\\\]{40,16000}(?:-----END (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----)?"}
+  ],
+  "credential_variables": "(?i)(?:(?:^|_)(?:API_?KEY|ACCESS_KEY|SECRET(?:_ACCESS)?(?:_KEY)?|TOKEN|PASSWD|PASSPHRASE|PASS|PRIVATE_KEY|CREDENTIALS?)|PASSWORD|_PWD)$",
+  "credential_files": "(?:/\\.aws/credentials|/\\.netrc|/\\.git-credentials|/\\.docker/config\\.json|/\\.kube/config|/\\.ssh/id_[a-z0-9]+|/\\.env(?:\\.[a-z]+)?)$"
+}

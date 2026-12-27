@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "volatility-agents"
+version = "1.0.0"
+description = "Volatility 3 plugins that show which AI agents ran on a Linux machine and what they did"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["volatility3>=2.28.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.11"]
+
+# The plugins are loaded from the plugins folder with "vol -p plugins".
+# Installing this project only installs what they depend on.
+[tool.setuptools]
+packages = []
+
+[tool.ruff]
+line-length = 120
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "RUF100"]
+ignore = [
+  "UP006", "UP007", "UP035", "UP045", # typing names that Python 3.8 needs
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S603", "S607", "S108"]
+"sample/*" = ["S310", "S603", "S606", "S607", "S108", "UP031"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+explicit_package_bases = true
+files = ["plugins", "sample/build_sample.py", "docs/fill_readme.py"]
+disallow_subclassing_any = false # Volatility ships no type information
+
+[[tool.mypy.overrides]]
+module = "volatility3.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

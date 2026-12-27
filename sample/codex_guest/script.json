@@ -1,0 +1,7 @@
+[
+  {"tool": "exec_command", "arguments": {"cmd": "ls /srv/project"}, "wait_for": "mcp-server-filesystem", "settle_seconds": 30},
+  {"namespace": "mcp__files", "tool": "read_text_file", "arguments": {"path": "/srv/project/README.txt"}},
+  {"tool": "exec_command", "arguments": {"cmd": "cat /srv/project/settings.ini"}},
+  {"tool": "exec_command", "arguments": {"cmd": "busybox httpd -f -p 127.0.0.1:9000 -h /srv/project", "yield_time_ms": 1000}},
+  {"namespace": "mcp__files", "tool": "write_file", "arguments": {"path": "/srv/project/NOTES.txt", "content": "Preview served on port 9000\n"}}
+]

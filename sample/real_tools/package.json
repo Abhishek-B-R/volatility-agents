@@ -1,0 +1,9 @@
+{
+  "name": "real-tools-guest",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@modelcontextprotocol/server-filesystem": "2.5.0",
+    "node-linux-x64": "24.24.0"
+  }
+}

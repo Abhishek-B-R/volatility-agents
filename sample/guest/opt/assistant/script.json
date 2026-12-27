@@ -1,0 +1,8 @@
+[
+  {"tool": "read_file", "arguments": {"path": "/srv/project/README.txt"}},
+  {"tool": "run_command", "arguments": {"command": "cat /srv/project/settings.ini"}},
+  {"tool": "run_command", "arguments": {"command": "exec busybox httpd -f -p 127.0.0.1:9000 -h /srv/project"}},
+  {"tool": "save_note", "arguments": {"title": "preview", "body": "Project folder is served on port 9000"}},
+  {"tool": "run_command", "arguments": {"command": "exec busybox tail -f /var/log/messages"}},
+  {"content": "The preview is running on port 9000 and I am watching the log."}
+]

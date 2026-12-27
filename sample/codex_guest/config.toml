@@ -1,0 +1,17 @@
+# Codex CLI settings for the sample guest. The model provider is the scripted
+# stand-in in model_server.py on this machine; nothing leaves the guest.
+model = "sample-model"
+model_provider = "sample"
+check_for_update_on_startup = false
+
+[model_providers.sample]
+name = "scripted sample model"
+base_url = "http://127.0.0.1:8080/v1"
+env_key = "OPENAI_API_KEY"
+wire_api = "responses"
+request_max_retries = 0
+stream_max_retries = 0
+
+[mcp_servers.files]
+command = "/opt/codex/node"
+args = ["/opt/codex/node_modules/.bin/mcp-server-filesystem", "/srv/project"]

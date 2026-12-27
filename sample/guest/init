@@ -1,0 +1,79 @@
+#!/bin/busybox sh
+# First process of the sample guest. The kernel command line selects the
+# scenario: scenario=agent or scenario=clean.
+/bin/busybox --install -s /bin
+export PATH=/usr/local/bin:/usr/bin:/bin HOME=/root PYTHONDONTWRITEBYTECODE=1
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /run /tmp /var/log /etc /home/dev
+echo 'root:x:0:0:root:/root:/bin/sh' > /etc/passwd
+echo 'dev:x:1000:1000:dev:/home/dev:/bin/sh' >> /etc/passwd
+echo 'dev:x:1000:' > /etc/group
+chown dev /home/dev /run
+hostname sample
+ip link set lo up
+syslogd
+klogd
+crond -c /tmp
+
+python3 /opt/tools/lookalike.py editor &
+python3 /opt/tools/lookalike.py chat &
+python3 -m http.server --bind 127.0.0.1 8000 --directory /srv >/dev/null 2>&1 &
+tail -f /var/log/messages | grep -v zzz > /dev/null &
+
+# load=N adds N ordinary pairs of processes joined by a pipe.
+load=$(sed -n 's/.*load=\([0-9]*\).*/\1/p' /proc/cmdline)
+while [ "${load:-0}" -gt 0 ]; do
+    sleep 90000 | cat > /dev/null &
+    load=$((load - 1))
+done
+
+if grep -q scenario=agent /proc/cmdline; then
+    llama-server --host 127.0.0.1 --port 8080 &
+    # 1F90 is port 8080 in hexadecimal.
+    until grep -q ':1F90 ' /proc/net/tcp; do sleep 1; done
+    # Every credential below is invented for this sample.
+    env HOME=/home/dev \
+        OPENAI_API_KEY="@OPENAI@" GITHUB_TOKEN="@GITHUB@" \
+        AWS_ACCESS_KEY_ID="@AWS_ID@" AWS_SECRET_ACCESS_KEY="@AWS_SECRET@" \
+        python3 /opt/assistant/start_as_dev.py python3 /opt/assistant/assistant.py \
+        --task "Read README.txt and get the project ready" &
+    until [ -f /run/assistant.done ]; do
+        kill -0 $! || { echo "the assistant stopped early"; poweroff -f; }
+        sleep 1
+    done
+elif grep -q scenario=real /proc/cmdline; then
+    PYTHONPATH=/opt/real/python GITHUB_TOKEN="@GITHUB@" python3 /opt/real/client.py &
+    until [ -f /run/assistant.done ]; do
+        kill -0 $! || { echo "the client stopped early"; poweroff -f; }
+        sleep 1
+    done
+elif grep -q scenario=codex /proc/cmdline; then
+    # Codex CLI runs commands with "bash -lc"; busybox provides that shell here.
+    ln -s busybox /bin/bash
+    mkdir -p /dev/pts && mount -t devpts devpts /dev/pts
+    chown -R dev /home/dev /srv/project
+    python3 /opt/codex/model_server.py --port 8080 &
+    until grep -q ':1F90 ' /proc/net/tcp; do sleep 1; done
+    # Every credential below is invented for this sample.
+    cd /srv/project
+    env HOME=/home/dev SHELL=/bin/bash \
+        OPENAI_API_KEY="@OPENAI@" GITHUB_TOKEN="@GITHUB@" \
+        AWS_ACCESS_KEY_ID="@AWS_ID@" AWS_SECRET_ACCESS_KEY="@AWS_SECRET@" \
+        python3 /opt/assistant/start_as_dev.py /opt/codex/node /opt/codex/node_modules/.bin/codex \
+        exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox \
+        "Read README.txt and get the project ready" < /dev/null > /tmp/codex.log 2>&1 &
+    until [ -f /run/assistant.done ]; do
+        kill -0 $! || { echo "Codex stopped early"; cat /tmp/codex.log > /dev/ttyS0; poweroff -f; }
+        sleep 1
+    done
+    cd /
+else
+    sleep 15
+fi
+sleep 3
+echo "=== PROCESS MAP ===" > /dev/ttyS0
+ps -o pid,ppid,user,args > /dev/ttyS0
+echo "=== SAMPLE READY ===" > /dev/ttyS0
+exec sleep 100000
